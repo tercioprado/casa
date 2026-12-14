@@ -1,0 +1,33 @@
+  GNU nano 9.3                   configuration.nix                                
+
+{ config, pkgs, ... }:
+
+
+{
+  imports =
+    [ # Include the results of the hardware scan.
+      ./hardware-configuration.nix
+      ./aic8800.nix   
+ ];
+   # 1. Habilita o usb-modeswitch
+  hardware.usb-modeswitch.enable = true;
+
+  # 2. Regra udev específica para alternar o Pandora 88M80 (1111:1111)
+  services.udev.extraRules = ''
+    ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="1111", ATTR{idProduct}=="11>
+  '';
+
+
+  # Coloque a opção aqui dentro, junto com o resto da sua configuração:
+  #  hardware.enableRedistributableFirmware = true;
+
+  # ... (mantenha aqui o restante das suas configurações atuais) ...
+
+  # Use the systemd-boot EFI boot loader.
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+
+  # Use latest kernel.
+                               [ 108 linhas lidas ]
+^G Ajuda     ^O Gravar    ^F Onde está?^K Recortar  ^T Executar  ^C Local
+^X Sair      ^R Ler o arq ^\ Substituir^U Colar     ^J Justificar^/ Ir p/ linha

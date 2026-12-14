@@ -1,4 +1,3 @@
-  GNU nano 9.3                      aic8800.nix                                   
 { config, pkgs, lib, ... }:
 
 let
